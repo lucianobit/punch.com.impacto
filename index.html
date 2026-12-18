@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punch Comunicação de Impacto — Media Training para o Setor Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Montserrat:wght@400;500;600;700;800&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #a68446;
+      --gold-dark: #8e6f37;
+      --black: #050505;
+      --text-dark: #111111;
+      --text-gray: #767676;
+      --icon-gray: #888888;
+      --icon-linkedin: #a8a8a8;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Faixa vertical dourada na lateral esquerda */
+    .left-accent-bar {
+      width: 14px;
+      min-height: 100vh;
+      background-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Container principal */
+    .page-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 56px;
+      max-width: 1360px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 64px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* ==================== COLUNA ESQUERDA ==================== */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 44px;
+    }
+
+    /* Cabeçalho da Marca com imagem do logotipo */
+    .brand-header {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    /* Bloco de texto principal */
+    .content-block {
+      max-width: 580px;
+      margin-left: 112px;
+    }
+
+    .headline {
+      font-size: 2.35rem;
+      font-weight: 400;
+      line-height: 1.22;
+      color: #000000;
+      margin-bottom: 32px;
+    }
+
+    .headline strong {
+      font-weight: 800;
+    }
+
+    .body-copy {
+      font-family: 'Raleway', 'Montserrat', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 500;
+      line-height: 1.65;
+      color: #111111;
+    }
+
+    .body-copy .highlight {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Rodapé: Ícones sociais + Botão */
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      margin-left: 112px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      opacity: 0.85;
+    }
+
+    .portfolio-btn {
+      display: inline-block;
+      border: 1.5px solid var(--gold);
+      background-color: transparent;
+      color: var(--gold);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      text-align: center;
+    }
+
+    .portfolio-btn:hover {
+      background-color: var(--gold);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* ==================== COLUNA DIREITA (CARD PRETO) ==================== */
+    .right-column {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .dark-card {
+      background-color: var(--black);
+      border-top: 10px solid var(--gold);
+      padding: 44px 36px;
+      width: 100%;
+      max-width: 430px;
+      color: var(--white);
+    }
+
+    .card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      letter-spacing: 0.01em;
+    }
+
+    .challenge-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .challenge-item h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .challenge-item h3::before {
+      content: "•";
+      color: var(--white);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .challenge-item p {
+      font-family: 'Raleway', 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #e6e6e6;
+      padding-left: 2px;
+    }
+
+    /* ==================== RESPONSIVIDADE ==================== */
+    @media (max-width: 1100px) {
+      .page-wrapper {
+        padding: 40px 36px;
+      }
+
+      .grid-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .content-block,
+      .actions-row {
+        margin-left: 0;
+        max-width: 100%;
+      }
+
+      .right-column {
+        justify-content: flex-start;
+      }
+
+      .dark-card {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .left-accent-bar {
+        width: 8px;
+      }
+
+      .page-wrapper {
+        padding: 28px 20px;
+      }
+
+      .left-column {
+        gap: 32px;
+      }
+
+      .brand-logo-img {
+        max-width: 300px;
+      }
+
+      .headline {
+        font-size: 1.75rem;
+        margin-bottom: 20px;
+      }
+
+      .body-copy {
+        font-size: 1.08rem;
+      }
+
+      .actions-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .portfolio-btn {
+        width: 100%;
+        padding: 14px 20px;
+      }
+
+      .dark-card {
+        padding: 32px 24px;
+      }
+
+      .card-title {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="left-accent-bar" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+    <div class="grid-layout">
+
+      <!-- COLUNA ESQUERDA -->
+      <section class="left-column">
+
+        <!-- Cabeçalho / Logotipo Punch (Imagem na mesma pasta do index.html) -->
+        <header class="brand-header">
+          <img src="Logo Setor Tech transp_2.png" alt="Punch Comunicação de Impacto — Media Training para o Setor Tech" class="brand-logo-img">
+        </header>
+
+        <!-- Chamada principal e texto de apoio -->
+        <div class="content-block">
+          <h2 class="headline">
+            Sua <strong>comunicação</strong> tem<br>
+            <strong>impacto</strong> sobre o <strong>negócio</strong>.
+          </h2>
+          <p class="body-copy">
+            Se a liderança não consegue <span class="highlight">explicar</span> o
+            valor de uma <span class="highlight">solução</span> ou a importância
+            de uma <span class="highlight">inovação</span>, as <span class="highlight">oportunidades</span>, a
+            <span class="highlight">credibilidade</span> e a <span class="highlight">reputação</span> correm o
+            risco de não ser <span class="highlight">reconhecidas</span>.
+          </p>
+        </div>
+
+        <!-- Ícones sociais e botão de portfólio -->
+        <div class="actions-row">
+          <div class="social-icons">
+
+            <!-- ========================================================== -->
+            <!-- ★ EDITE O ENDEREÇO DO INSTAGRAM NA LINHA ABAIXO (href="...") -->
+            <a href="https://www.instagram.com/punchcomunicacao/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram da Punch Comunicação">
+            <!-- ========================================================== -->
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <!-- ========================================================== -->
+            <!-- ★ EDITE O ENDEREÇO DO LINKEDIN NA LINHA ABAIXO (href="...") -->
+            <a href="https://www.linkedin.com/company/punch.com.impacto/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn da Punch Comunicação">
+            <!-- ========================================================== -->
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#a8a8a8" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="20" height="20" rx="3" fill="#a8a8a8"/>
+                <path d="M8 10V17M8 7.5V7.51M12 17V10M12 12.5C12 11.12 13.12 10 14.5 10C15.88 10 17 11.12 17 12.5V17" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+          </div>
+
+          <!-- ========================================================== -->
+          <!-- ★ EDITE O ENDEREÇO DO PORTFÓLIO NA LINHA ABAIXO (href="...") -->
+          <a href="https://drive.google.com/file/d/1mWdqsuQxZxhreE__Cz2ciufQ8yArvfss/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="portfolio-btn">
+          <!-- ========================================================== -->
+            ACESSE NOSSO PORTFÓLIO
+          </a>
+        </div>
+
+      </section>
+
+      <!-- COLUNA DIREITA (QUADRO PRETO) -->
+      <aside class="right-column">
+        <div class="dark-card">
+          <h2 class="card-title">
+            ESCOLHA O DESAFIO. E O<br>
+            TREINAMENTO É SOB MEDIDA.
+          </h2>
+
+          <ul class="challenge-list">
+            <li class="challenge-item">
+              <h3>Pitch e investidores</h3>
+              <p>Apresente sua visão, sustente seus números e responda às perguntas que podem influenciar decisões de investimento.</p>
+            </li>
+            <li class="challenge-item">
+              <h3>Imprensa especializada</h3>
+              <p>Explique sua solução, destaque seus diferenciais e conduza entrevistas com clareza e consistência.</p>
+            </li>
+            <li class="challenge-item">
+              <h3>Vídeo, podcast e redes sociais</h3>
+              <p>Transmita ideias com objetividade, presença diante da câmera e mensagens adequadas a cada canal.</p>
+            </li>
+            <li class="challenge-item">
+              <h3>Crises e situações sensíveis</h3>
+              <p>Prepare-se para perguntas difíceis, incidentes, mudanças de estratégia e decisões sob pressão.</p>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+</body>
+</html>
